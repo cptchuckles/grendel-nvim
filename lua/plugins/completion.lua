@@ -11,7 +11,8 @@ return {
 
         require('blink.cmp').setup({
             enabled = function()
-                return not vim.tbl_contains({ 'text', 'markdown', 'csv', }, vim.bo.filetype)
+                local excludes = { 'text', 'markdown', 'csv', }
+                return not vim.tbl_contains(excludes, vim.bo.filetype)
             end,
 
             keymap = {
