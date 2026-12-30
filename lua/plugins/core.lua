@@ -18,14 +18,14 @@ return {
             },
         })
 
-        require('gitsigns').setup({
+        local gs = require('gitsigns')
+        gs.setup({
             current_line_blame = true,
             current_line_blame_opts = {
                 delay = 200,
             },
 
             on_attach = function(bufnr)
-                local gs = require('gitsigns')
                 vim.keymap.set('n', '[c', function() gs.nav_hunk('prev', { preview = true}) end, { buf = bufnr, desc = 'Git jump to previous hunk' })
                 vim.keymap.set('n', ']c', function() gs.nav_hunk('next', { preview = true}) end, { buf = bufnr, desc = 'Git jump to next hunk' })
                 vim.keymap.set('n', '<leader>gs', gs.stage_hunk, { buf = bufnr, desc = 'Git stage hunk' })
