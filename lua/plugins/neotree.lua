@@ -18,6 +18,12 @@ return {
         neotree.setup({
             filesystem = {
                 hijack_netrw_behavior = 'open_current',
+                window = {
+                    mappings = {
+                        ['E'] = 'expand_all_subnodes',
+                        ['W'] = 'close_all_subnodes',
+                    },
+                },
             },
         })
 
