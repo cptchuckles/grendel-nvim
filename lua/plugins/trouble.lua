@@ -26,5 +26,13 @@ return {
             vim.cmd.lvimgrep('//gj', '%')
             trouble.open({ mode = 'loclist' })
         end, { desc = 'Send last search to loclist and open with Trouble' })
+
+        vim.api.nvim_create_autocmd('ColorScheme', {
+            group = vim.api.nvim_create_augroup('TroubleFixHighlights', { clear = true }),
+            callback = function()
+                vim.api.nvim_set_hl(0, 'TroubleNormal', { link = 'Normal', force = true })
+                vim.api.nvim_set_hl(0, 'TroubleNormalNC', { link = 'NormalNC', force = true })
+            end,
+        })
     end
 }
