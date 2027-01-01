@@ -66,6 +66,8 @@ end, { desc = 'Fill location list with search results' })
 vim.keymap.set('n', '<leader>G', ':tabnew+terminal<CR>iexec lazygit<CR>', { desc = 'Exec lazygit in a new tab' })
 vim.keymap.set('n', '<leader>`', ':botright terminal<CR>i', { desc = 'Open terminal in a new window' })
 
+-- }}}
+-- autocmds {{{
 vim.api.nvim_create_autocmd('FileType', {
     group = vim.api.nvim_create_augroup('QuickCloseBuffers', { clear = true }),
     pattern = { 'help', 'netrw', 'qf' },
@@ -88,5 +90,4 @@ vim.api.nvim_create_autocmd('FileType', {
         pcall(function() vim.api.nvim_buf_del_keymap(ev.buf, 'n', '<C-h>') end)
     end,
 })
-
 -- }}}
